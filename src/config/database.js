@@ -1,9 +1,8 @@
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
-  await mongoose.connect(
-    "mongodb+srv://namasteDev:Q62XhpUx1v6Kt1Qy@namastenode.pwpocr4.mongodb.net/devTinder",
-  );
+  // console.log("DB_CONNECTION_SECRET", process.env.DB_CONNECTION_SECRET);
+  await mongoose.connect(process.env.DB_CONNECTION_SECRET);
 };
 
 module.exports = connectDB;

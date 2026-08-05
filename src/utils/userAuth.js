@@ -12,6 +12,7 @@ const User = require("../models/user");
 //     }
 // }
 
+// middleware  
 const userAuth = async (req, res, next) => {
   try {
     const cookies = req.cookies;
@@ -21,7 +22,7 @@ const userAuth = async (req, res, next) => {
       throw new Error("Token is not available!");
     }
 
-    const decodedMessage = await jwt.verify(token, "DEV@Tinder$790");
+    const decodedMessage = await jwt.verify(token, process.env.JWT_SECRET_KEY);
 
     const { _id } = decodedMessage;
 

@@ -9,6 +9,7 @@ const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 const { validateSignUpData } = require("./utils/validation");
 const cors = require("cors");
+require("dotenv").config()
 
 app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 app.use(express.json());
@@ -27,8 +28,8 @@ app.use("/", userRouter);
 
 connectDB()
   .then(() => {
-    app.listen("8888", () => {
-      console.log("Port : 8888 is listening!");
+    app.listen(process.env.PORT, () => {
+      console.log(`Port : ${process.env.PORT} is listening!`);
     });
   })
   .catch(() => {
